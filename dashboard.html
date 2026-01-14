@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Management System</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary-gray: #64748b;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --white: #ffffff;
+            --sidebar-width: 260px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Sidebar Styling */
+        #wrapper {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        #sidebar-wrapper {
+            min-height: 100vh;
+            width: var(--sidebar-width);
+            background-color: var(--white);
+            border-right: 1px solid #e2e8f0;
+            position: fixed;
+            transition: margin 0.25s ease-out;
+            z-index: 1000;
+        }
+
+        .sidebar-heading {
+            padding: 1.5rem 1.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .list-group-item {
+            border: none;
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+            color: var(--secondary-gray);
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .list-group-item:hover {
+            background-color: #eff6ff;
+            color: var(--primary-blue);
+        }
+
+        .list-group-item.active {
+            background-color: #eff6ff;
+            color: var(--primary-blue);
+            border-left-color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .list-group-item i {
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        /* Page Content */
+        #page-content-wrapper {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            transition: margin 0.25s ease-out;
+        }
+
+        /* Top Navbar */
+        .top-navbar {
+            background-color: var(--white);
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Dashboard Cards */
+        .stat-card {
+            background: var(--white);
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s;
+            height: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .bg-blue-light { background-color: #eff6ff; color: var(--primary-blue); }
+        .bg-purple-light { background-color: #f5f3ff; color: #7c3aed; }
+        .bg-green-light { background-color: #ecfdf5; color: #059669; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #sidebar-wrapper {
+                margin-left: calc(-1 * var(--sidebar-width));
+            }
+            #page-content-wrapper {
+                margin-left: 0;
+                width: 100%;
+            }
+            #wrapper.toggled #sidebar-wrapper {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <div id="sidebar-wrapper">
+            <div class="sidebar-heading">
+                <i class="bi bi-mortarboard-fill"></i> EduManage
+            </div>
+            <div class="list-group list-group-flush mt-3">
+                <!-- Dashboard Link -->
+                <a href="dashboard.html" class="list-group-item list-group-item-action active">
+                    <i class="bi bi-speedometer2"></i>Dashboard
+                </a>
+                
+                <!-- Page 3: Student List Link -->
+                <a href="student_list.html" class="list-group-item list-group-item-action">
+                    <i class="bi bi-people"></i>Students
+                </a>
+                
+                <!-- Page 7: Course Management Link -->
+                <a href="course_management.html" class="list-group-item list-group-item-action">
+                    <i class="bi bi-journal-bookmark"></i>Courses
+                </a>
+                
+                <!-- Divider -->
+                <div class="my-2 border-top"></div>
+                
+                <!-- Logout / Page 1 Link -->
+                <a href="landing_page.html" class="list-group-item list-group-item-action text-danger">
+                    <i class="bi bi-box-arrow-right"></i>Logout
+                </a>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper">
+            
+            <!-- Top Navigation -->
+            <nav class="top-navbar">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-light me-3 d-md-none" id="menu-toggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h5 class="mb-0 text-secondary fw-normal">Student Management System</h5>
+                </div>
+                <div class="dropdown">
+                    <a href="#" class="d-flex align-items-center text-decoration-none text-dark dropdown-toggle" data-bs-toggle="dropdown">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 35px; height: 35px;">
+                            <span class="small fw-bold">AD</span>
+                        </div>
+                        <span class="d-none d-sm-inline">Admin User</span>
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Main Content Area -->
+            <div class="container-fluid px-4 py-4">
+                
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="fw-bold mb-0">Dashboard Overview</h3>
+                    <button class="btn btn-primary btn-sm"><i class="bi bi-download me-1"></i> Generate Report</button>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Total Students Card -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="stat-card p-4">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <p class="text-secondary small mb-1">Total Students</p>
+                                    <h2 class="fw-bold mb-0">1,250</h2>
+                                    <small class="text-success"><i class="bi bi-arrow-up-short"></i> 12% increase</small>
+                                </div>
+                                <div class="icon-box bg-blue-light">
+                                    <i class="bi bi-people-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Courses Card -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="stat-card p-4">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <p class="text-secondary small mb-1">Total Courses</p>
+                                    <h2 class="fw-bold mb-0">48</h2>
+                                    <small class="text-secondary">Active this semester</small>
+                                </div>
+                                <div class="icon-box bg-purple-light">
+                                    <i class="bi bi-book-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Status Card -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="stat-card p-4">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <p class="text-secondary small mb-1">System Status</p>
+                                    <h2 class="fw-bold mb-0">Online</h2>
+                                    <small class="text-success"><i class="bi bi-check-circle-fill"></i> All systems operational</small>
+                                </div>
+                                <div class="icon-box bg-green-light">
+                                    <i class="bi bi-activity"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State / Recent Activity Area -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm rounded-4">
+                            <div class="card-body p-4 text-center py-5">
+                                <img src="https://cdn-icons-png.flaticon.com/512/7486/7486747.png" alt="Welcome" style="width: 120px; opacity: 0.8;" class="mb-3">
+                                <h5 class="fw-bold text-secondary">Welcome to the Dashboard</h5>
+                                <p class="text-secondary mb-0">Select "Students" or "Courses" from the sidebar to manage records.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Sidebar Toggle Script -->
+    <script>
+        const wrapper = document.getElementById("wrapper");
+        const toggleButton = document.getElementById("menu-toggle");
+
+        toggleButton.onclick = function () {
+            wrapper.classList.toggle("toggled");
+        };
+    </script>
+</body>
+</html>
